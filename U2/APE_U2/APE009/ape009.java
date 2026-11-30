@@ -9,7 +9,7 @@ public class ape009 {
 
         for (int j = 0; j < cadena.length(); j++) {
             char c = cadena.charAt(j);
-            // Se incluye '-' para reconocer coordenadas negativas (NO, SO, SE)
+            // Se usa el signo - para coordenadas negativas
             if (Character.isDigit(c) || c == '.' || c == '-') {
                 num = num + c;
             }
@@ -38,10 +38,11 @@ public class ape009 {
             double angulo = Math.toDegrees(Math.atan(Math.abs(x) / Math.abs(y)));
             String ns = (y > 0) ? "N" : "S";
             String eo = (x > 0) ? "E" : "O";
-            String rumboDiagonal = ns + eo; // Genera NE, NO, SE o SO
+            String rumboDiagonal = ns + eo; 
 
             if (Math.abs(x) == Math.abs(y)) {
-                // Ángulo exacto de 45°
+
+                // Ángulo de 45°
                 rumbo = rumboDiagonal;
             } else {
                 rumbo = String.format(Locale.US, "%s %.2f° %s (%s)", ns, angulo, eo, rumboDiagonal);
