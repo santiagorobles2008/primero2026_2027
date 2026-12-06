@@ -16,6 +16,8 @@ public class PromedioEdad {
         }
         promedio = edad / contador;
         System.out.println("El promedio de edad es: " + promedio)   ;
+     sc.close();
     }
+
 
 }

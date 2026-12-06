@@ -10,11 +10,11 @@ public class ejercicio352 {
         final int MAX = 30;
         char repetir;
 
-        do {                                            
+        do {
 
             System.out.print("Cantidad de lectores a procesar: ");
             int n = sc.nextInt();
-            while (n <= 0) {                            // MIENTRAS: valida n
+            while (n <= 0) { // while valida n
                 System.out.print("Error: debe ser mayor que 0. Intente de nuevo: ");
                 n = sc.nextInt();
             }
@@ -32,7 +32,7 @@ public class ejercicio352 {
             int mayorGeneral = MIN;
             int menorGeneral = MAX;
 
-            for (int lector = 1; lector <= n; lector++) {   
+            for (int lector = 1; lector <= n; lector++) {
 
                 // CONTADORES PARCIALES
                 int sumaLibros = 0;
@@ -44,12 +44,12 @@ public class ejercicio352 {
 
                 System.out.println("\n--- Lector " + lector + " ---");
 
-                for (int reg = 1; reg <= REGISTROS; reg++) {  
+                for (int reg = 1; reg <= REGISTROS; reg++) {
                     // for interno: 8 registros
                     System.out.print("Lector " + lector + " | Registro " + reg + " (0-30): ");
                     int libros = sc.nextInt();
 
-                    while (libros < MIN || libros > MAX) {   
+                    while (libros < MIN || libros > MAX) {
                          // while para dato fuera de rango
                         rechazadosLibros++;
                         System.out.print("Dato inválido (" + libros + "). Debe estar entre 0 y 30. Ingrese de nuevo: ");
@@ -59,25 +59,25 @@ public class ejercicio352 {
                     validosLibros++;
                     sumaLibros += libros;
 
-                    if (libros > mayorLibros) {               
+                    if (libros > mayorLibros) {
                         mayorLibros = libros;
                     }
-                    if (libros < menorLibros) {              
+                    if (libros < menorLibros) {
                         menorLibros = libros;
                     }
 
-                    if (libros == MAX) {                     
-                        System.out.println("  Aviso: tope máximo de 30 libros alcanzado.");
+                    if (libros == MAX) {
+                        System.out.println("  Aviso: máximo de 30 libros alcanzado.");
                     }
 
-                    if (libros > 15) {                        
+                    if (libros > 15) {
                         excesoLibros++;
                     } else {
                         // préstamo normal, no requiere contador
                     }
 
                     String clasif;
-                    if (libros == 0) {                       
+                    if (libros == 0) {
                         clasif = "Sin préstamo";
                         contadorSin++;
                     } else if (libros <= 5) {
@@ -87,7 +87,7 @@ public class ejercicio352 {
                         clasif = "Medio";
                         contadorMedio++;
                     } else {
-                        if (libros <= 25) {                   
+                        if (libros <= 25) {
                             clasif = "Alto";
                             contadorAlto++;
                         } else {
@@ -98,7 +98,7 @@ public class ejercicio352 {
                     System.out.println("  -> Clasificación: " + clasif);
                 }
 
-                double promedioLibros = (double) sumaLibros / validosLibros;
+                float promedioLibros = (float) sumaLibros / validosLibros;
                 System.out.println("Resultados parciales lector " + lector + ":");
                 System.out.printf("  Suma: %d | Promedio: %.2f | Mayor: %d | Menor: %d | Rechazados: %d | En exceso: %d%n",
                         sumaLibros, promedioLibros, mayorLibros, menorLibros, rechazadosLibros, excesoLibros);
@@ -116,7 +116,7 @@ public class ejercicio352 {
                 }
             }
 
-            double promedio = (double) sumaGeneral / validos;
+            float promedio = (float) sumaGeneral / validos;
 
             String clasificacionFinal;
             if (promedio == 0) {
@@ -142,9 +142,7 @@ public class ejercicio352 {
             System.out.println("Mayor valor: " + mayorGeneral);
             System.out.println("Menor valor: " + menorGeneral);
             System.out.println("Registros en exceso (>15): " + excesoGeneral);
-            System.out.println("Sin préstamo: " + contadorSin + " | Bajo: " + contadorBajo
-                    + " | Medio: " + contadorMedio + " | Alto: " + contadorAlto
-                    + " | Crítico: " + contadorCritico);
+            System.out.println("Sin préstamo: " + contadorSin + " | Bajo: " + contadorBajo + " | Medio: " + contadorMedio + " | Alto: " + contadorAlto + " | Crítico: " + contadorCritico);
             System.out.println("Clasificación final: " + clasificacionFinal);
 
             if (validos == n * REGISTROS) {

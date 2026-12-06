@@ -1,4 +1,4 @@
-package U2.APE009;
+package U2.APE_U2.APE009;
 import java.util.Locale;
 import java.util.Scanner;
 
