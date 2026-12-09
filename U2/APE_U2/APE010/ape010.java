@@ -35,16 +35,19 @@ public class ape010 {
                 //do PARA COMPROBAR QUE EL USUARIO INGRESE LOS VALORES CORRECTOS
                 do {
                     // IMPRIME EL MENU
-                    System.out.println("---- MENU DE PRODUCTOS ----");
+                    System.out.println();
+                    System.out.println("---- MENÚ DE PRODUCTOS ----");
+                    System.out.println();
                     System.out.println("Ingrese el numero de acuerdo con lo que el cliente solicite ");
-                    System.out.println("Escribe 1 para Café");
-                    System.out.println("Escribe 2 para Sandwich");
-                    System.out.println("Escribe 3 para Jugo Natural");
+                    System.out.println("Escribe 1 para Café ($1.50 c/u) ");
+                    System.out.println("Escribe 2 para Sandwich ($2.50 c/u)");
+                    System.out.println("Escribe 3 para Jugo Natural ($2.00 c/u)");
 
                     opcion = sc.nextInt();
 
                     if (opcion < 1 || opcion > 3) {
                         System.out.println(" ¡INGRESE UN NUMERO DE PRODUCTO VALIDO!");
+                        System.out.println("");
                     }
                 } while (opcion < 1 || opcion > 3);
 
